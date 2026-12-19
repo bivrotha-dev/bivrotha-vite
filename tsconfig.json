@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node"],
+    "lib": ["ES2023"],
+    "paths": {
+      "@bivrotha/sdk/codegen": ["../js/src/codegen/index.ts"],
+      "@bivrotha/sdk/loader": ["../js/src/loader/index.ts"]
+    }
+  },
+  "include": ["src", "test"]
+}
