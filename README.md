@@ -63,3 +63,5 @@ See [Loader and CSP](https://bivrotha.com/docs/sdks) and [lint rules](https://bi
 ## License
 
 Apache-2.0.
+
+Found a problem with this package or its docs? [Open an issue](https://github.com/bivrotha-dev/bivrotha-vite/issues/new?template=sdk.yml).
