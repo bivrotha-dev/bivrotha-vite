@@ -11,7 +11,7 @@
     "skipLibCheck": true,
     "noEmit": true,
     "types": ["node"],
-    "lib": ["ES2023"],
+    "lib": ["ES2023", "DOM"],
     "paths": {
       "@bivrotha/sdk/codegen": ["../js/src/codegen/index.ts"],
       "@bivrotha/sdk/loader": ["../js/src/loader/index.ts"]
