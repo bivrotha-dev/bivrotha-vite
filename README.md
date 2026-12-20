@@ -38,25 +38,28 @@ The plugin needs `@bivrotha/sdk` installed (it reads the SDK's integrity hash fr
 `dist/bivrotha-csp.json` lists what the page needs, as directives to merge into your policy:
 
 ```json
-{ "script-src": ["'sha256-…'", "https://cdn.jsdelivr.net"], "connect-src": ["https://edge.bivrotha.com"] }
+{
+  "script-src": ["'sha256-…'", "https://cdn.jsdelivr.net"],
+  "connect-src": ["https://edge.bivrotha.com"]
+}
 ```
 
 The inline snippet is hashed, so `script-src` does not need `'unsafe-inline'`. With `csp: { emit: "meta" }` a `<meta http-equiv="Content-Security-Policy">` is injected into each page, merged into the one you already have; `"both"` does both. With `csp: { nonce }` the snippet and the script it injects carry the nonce. In `vite dev` the plugin asks the edge whether it answers from your dev origin and says what to add to the property's allowed origins when it does not.
 
 ## Options
 
-| Option | Default | |
-|---|---|---|
-| `propertyKey` | required | The public key (`bvp_…`). |
-| `mode` | `"bundle"` | `"bundle"` or `"snippet"`. |
-| `endpoint` | `https://edge.bivrotha.com` | Edge URL, also used for `connect-src`. |
-| `sdkVersion` | installed version | Snippet only. |
-| `cdn` | jsDelivr copy of the npm package | Snippet only. |
-| `schemas` | off | Directory of `*.schema.json` files; enables the event check. |
-| `checkSrc` | `"src"` | Where `track(...)` calls are scanned for. |
-| `csp.emit` | `"file"` | `"file"`, `"meta"` or `"both"`. |
-| `csp.nonce` | none | Nonce for the inline snippet. |
-| `failOnSecret` | `true` | Fail the build when a secret is in the output. |
+| Option         | Default                          |                                                              |
+| -------------- | -------------------------------- | ------------------------------------------------------------ |
+| `propertyKey`  | required                         | The public key (`bvp_…`).                                    |
+| `mode`         | `"bundle"`                       | `"bundle"` or `"snippet"`.                                   |
+| `endpoint`     | `https://edge.bivrotha.com`      | Edge URL, also used for `connect-src`.                       |
+| `sdkVersion`   | installed version                | Snippet only.                                                |
+| `cdn`          | jsDelivr copy of the npm package | Snippet only.                                                |
+| `schemas`      | off                              | Directory of `*.schema.json` files; enables the event check. |
+| `checkSrc`     | `"src"`                          | Where `track(...)` calls are scanned for.                    |
+| `csp.emit`     | `"file"`                         | `"file"`, `"meta"` or `"both"`.                              |
+| `csp.nonce`    | none                             | Nonce for the inline snippet.                                |
+| `failOnSecret` | `true`                           | Fail the build when a secret is in the output.               |
 
 See [Loader and CSP](https://bivrotha.com/docs/sdks) and [lint rules](https://bivrotha.com/docs/lint) for the rest of the tooling.
 
