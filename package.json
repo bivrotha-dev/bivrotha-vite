@@ -2,32 +2,53 @@
   "name": "@bivrotha/vite",
   "version": "0.5.0",
   "description": "Vite plugin for Bivrotha: loader snippet with SRI, CSP output, tracking-plan check and secret scan at build time",
-  "repository": { "type": "git", "url": "git+https://github.com/bivrotha-dev/bivrotha-vite.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bivrotha-dev/bivrotha-vite.git"
+  },
   "license": "Apache-2.0",
   "type": "module",
   "sideEffects": false,
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
-  "files": ["dist", "CHANGELOG.md"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "typecheck": "tsc --noEmit -p .",
     "lint": "biome ci .",
     "test": "vitest run",
-    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node20 --packages=external --outfile=dist/index.js && tsc -p tsconfig.build.json"
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node20 --packages=external --outfile=dist/index.js && tsc -p tsconfig.build.json",
+    "prepare": "npm run build"
   },
   "peerDependencies": {
-    "@bivrotha/sdk": "workspace:^",
+    "@bivrotha/sdk": "^0.5.0",
     "vite": ">=5"
   },
   "devDependencies": {
-    "@bivrotha/sdk": "workspace:^",
-    "@biomejs/biome": "catalog:",
+    "@bivrotha/sdk": "github:bivrotha-dev/bivrotha-js#a7ab9550e61d9948930019781117c8b268a07294",
+    "@biomejs/biome": "2.6.9",
     "@types/node": "^24.0.0",
-    "esbuild": "catalog:",
-    "typescript": "catalog:",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
     "vite": "^7.0.0",
-    "vitest": "catalog:"
+    "vitest": "5.1.2"
   },
-  "keywords": ["bivrotha", "vite", "vite-plugin", "csp", "sri", "analytics"]
+  "keywords": [
+    "bivrotha",
+    "vite",
+    "vite-plugin",
+    "csp",
+    "sri",
+    "analytics"
+  ]
 }
